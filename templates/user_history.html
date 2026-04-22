@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>我的答题历史</h2>
+
+{% if history %}
+<table style="width:100%; border-collapse: collapse;">
+    <tr style="background-color:#f5f5f5;">
+        <th style="border:1px solid #ddd; padding:10px; text-align:center;">考试时间</th>
+        <th style="border:1px solid #ddd; padding:10px; text-align:center;">题目数</th>
+        <th style="border:1px solid #ddd; padding:10px; text-align:center;">答对题数</th>
+        <th style="border:1px solid #ddd; padding:10px; text-align:center;">总分</th>
+        <th style="border:1px solid #ddd; padding:10px; text-align:center;">操作</th>
+    </tr>
+    {% for item in history %}
+    <tr>
+        <td style="border:1px solid #ddd; padding:10px; text-align:center;">{{ item.create_time }}</td>
+        <td style="border:1px solid #ddd; padding:10px; text-align:center;">{{ item.question_count }}</td>
+        <td style="border:1px solid #ddd; padding:10px; text-align:center;">{{ item.correct_count }}</td>
+        <td style="border:1px solid #ddd; padding:10px; text-align:center;">{{ item.exam_score }}</td>
+        <td style="border:1px solid #ddd; padding:10px; text-align:center;">
+            <a href="{{ url_for('history_detail', time=item.create_time) }}" style="color:#4285f4;">查看详情</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p style="color:#666; text-align:center; margin:30px 0;">暂无答题历史记录</p>
+{% endif %}
+
+<div class="nav" style="margin-top:30px;">
+    <a href="{{ url_for('exam') }}">进入考试</a>
+    <a href="{{ url_for('index') }}">返回首页</a>
+</div>
+{% endblock %}

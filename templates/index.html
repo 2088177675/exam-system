@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>欢迎使用小型考试系统</h1>
+<h2>当前用户：{{ username }}
+    {% if role == 'admin' %}（管理员）{% else %}（普通用户）{% endif %}
+</h2>
+
+<div class="nav" style="margin-top:30px;">
+    {% if role == 'admin' %}
+        <a href="{{ url_for('add_question') }}">📝 添加/管理题目</a><br><br>
+        <a href="{{ url_for('admin_stat') }}">📊 查看成绩统计</a><br><br>
+    {% else %}
+        <a href="{{ url_for('user_history') }}">📜 查看答题历史</a><br><br>
+    {% endif %}
+    <a href="{{ url_for('exam') }}">🚀 进入考试</a><br><br>
+    <a href="{{ url_for('logout') }}">🚪 退出登录</a>
+</div>
+{% endblock %}

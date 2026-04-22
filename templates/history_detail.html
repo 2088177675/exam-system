@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>考试详情 - {{ time }}</h2>
+<div style="text-align:center; font-size:16px; margin:15px 0;">
+    <p>总题数：{{ total_question }} 题</p>
+    <p>答对：{{ correct_count }} 题</p>
+    <p>正确率：{{ correct_rate }}%</p>
+    <p style="color:red; font-weight:bold;">本次得分：{{ total_score }} 分</p>
+</div>
+
+<div style="margin-top:20px;">
+    {% for d in details %}
+    <div style="margin-bottom:15px; padding:10px; border-bottom:1px solid #eee;">
+        <p><strong>{{ loop.index }}. {{ d.content }}</strong></p>
+        <p>A. {{ d.option_a }} | B. {{ d.option_b }} | C. {{ d.option_c }} | D. {{ d.option_d }}</p>
+        <p>你的答案：{{ d.user_answer }}</p>
+        <p>正确答案：{{ d.correct_answer }}</p>
+        <p style="color:{% if d.user_answer == d.correct_answer %}green{% else %}red{% endif %}; font-weight:bold;">
+            {% if d.user_answer == d.correct_answer %}✅ 正确{% else %}❌ 错误{% endif %}
+        </p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="nav">
+    <a href="{{ url_for('user_history') }}">返回历史记录</a>
+    <a href="{{ url_for('exam') }}">重新考试</a>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>用户答题详情 - {{ user.username }}</h2>
+<p style="margin:10px 0; font-size:16px;">
+    总分：{{ total_score }} | 平均得分：{{ avg_score }} | 答题总次数：{{ answers|length }}
+</p>
+
+{% if answers %}
+<div style="margin-top:20px;">
+    {% for ans in answers %}
+    <div style="margin-bottom:20px; padding:15px; border:1px solid #eee; border-radius:6px;">
+        <p><strong>题目：</strong>{{ ans.content }}</p>
+        <p><strong>你的答案：</strong>{{ ans.user_answer }}</p>
+        <p><strong>正确答案：</strong>{{ ans.correct_answer }}</p>
+        <p><strong>得分：</strong>{{ ans.score }}分</p>
+        <p><strong>答题时间：</strong>{{ ans.create_time }}</p>
+        <p style="color:{% if ans.user_answer == ans.correct_answer %}green{% else %}red{% endif %};">
+            {% if ans.user_answer == ans.correct_answer %}✅ 正确{% else %}❌ 错误{% endif %}
+        </p>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p style="color:#666; text-align:center; margin:30px 0;">该用户暂无答题记录</p>
+{% endif %}
+
+<div class="nav">
+    <a href="{{ url_for('admin_stat') }}">返回统计中心</a>
+    <a href="{{ url_for('index') }}">返回首页</a>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>考试完成</h2>
+<div style="text-align:center; font-size:18px; margin-bottom:20px;">
+    <p>总题数：{{ total }} 题</p>
+    <p>答对：{{ correct }} 题</p>
+    <p style="color:red; font-weight:bold;">最终得分：{{ score }} 分</p>
+</div>
+
+<h3 style="margin-bottom:15px;">答题详情</h3>
+{% for res in result_list %}
+<div style="margin-bottom:15px; padding:10px; border-bottom:1px solid #eee;">
+    <p>{{ loop.index }}. {{ res.content }}</p>
+    <p>你的答案：{{ res.user_ans if res.user_ans else '未作答' }}</p>
+    <p>正确答案：{{ res.correct_ans }}</p>
+    <p style="color:{% if res.is_correct %}green{% else %}red{% endif %}; font-weight:bold;">
+        {% if res.is_correct %}✅ 正确{% else %}❌ 错误{% endif %}
+    </p>
+</div>
+{% endfor %}
+
+<div class="nav">
+    <a href="{{ url_for('exam') }}">重新考试</a>
+    <a href="{{ url_for('index') }}">返回首页</a>
+</div>
+{% endblock %}
